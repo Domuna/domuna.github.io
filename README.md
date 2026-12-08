@@ -1,42 +1,39 @@
-# Domuna 个人作品集 · GitHub Pages 可部署版
+# Domuna 个人作品集
 
-本文件夹是可直接发布的静态网站，保持 V1.1 审美、页面内容、项目弹窗和移动端交互不变。**不需要安装 Node.js、React 或 Next.js。**
+[访问网站](https://domuna.github.io/) · [项目列表](https://domuna.github.io/#work) · [GitHub Pages 发布记录](https://github.com/Domuna/domuna.github.io/actions)
 
-## 立即部署：GitHub Pages（免费）
+这是一个使用原生 HTML、CSS 和 JavaScript 的静态作品集。首页的产品概念图用于介绍设计方向。项目卡片、预览弹窗和详情页使用实际软件截图、看板或分析图表。
 
-1. 登录自己的 [GitHub](https://github.com/)，点击右上角 `+` → `New repository`。
-2. 仓库名填写 **`Domuna.github.io`**（大小写不影响最终访问网址，建议用 `domuna.github.io`）；设置为 **Public**；创建仓库。注意：这会把上传的所有文件公开。
-3. 进入新仓库，选 `Add file` → `Upload files`。上传**本文件夹里的文件**（`index.html`、`styles.css`、`script.js`、`favicon.svg`、`social-cover.svg`、`robots.txt`、`sitemap.xml`、`.nojekyll`）。请勿只上传 ZIP，也不要把所有文件包在一层子目录内。`README.md` 可以一起上传。
-4. 提交到 `main`。进入仓库 `Settings` → `Pages`，`Build and deployment` 的 `Source` 选 **Deploy from a branch**，Branch 选 `main`，Folder 选 `/(root)`，点击 **Save**。
-5. 等待 GitHub Pages 发布成功，从仓库 `Settings → Pages` 打开提供的网址。若用户名确为 `Domuna` 且采用用户站点仓库，预期网址是 **https://domuna.github.io/**。这个 URL 是**预期地址，不代表目前已经发布成功**。
-6. 用电脑和手机分别打开站点，检查首屏、项目筛选、详情弹窗、GitHub 链接、菜单、简历待添加提示，以及在 320px 的窄屏浏览效果。
+| 项目 | 展示内容 |
+| --- | --- |
+| [Recall Garden](https://domuna.github.io/projects/recall-garden/) | 离线 Windows 像素知识岛、59 秒实录、设计迭代和候选版交付记录 |
+| [AI Data Analysis Agent](https://domuna.github.io/projects/ai-data-analysis-agent/) | Streamlit 数据探查、报告和 Plotly 图表 |
+| [E-commerce Behavior Analysis](https://domuna.github.io/projects/ecommerce-behavior-analysis/) | 三张 Power BI 看板、抽样方法和统计口径 |
+| [Campus QA Data Analysis](https://domuna.github.io/projects/campus-qa-data-analysis/) | 校园问答类别和时间趋势图、文本建模方法及复现边界 |
 
-> 源代码已上传到 GitHub。GitHub Pages 需在仓库 Settings → Pages 中启用。
+## 本地预览
 
-## 公开发布注意
+无需安装网站依赖，也无需构建。已有 Python 3 时，可在仓库根目录运行以下命令。
 
-- 当前站点展示的是项目概念视觉，**不是项目实际运行截图**，页面内已注明。
-- 真实邮箱、简历 PDF、实习单位与具体时间暂未添加；Resume 按钮现在会解释原因，不会伪装成已能下载。
-- 不要上传 API Key、私有数据、公司内部评测素材或其他敏感信息。
-- 三个案例目前通过模态弹窗展示，暂时没有各自独立、可索引的网址；建议在发布首版后再迭代为独立详情页。
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-## 基础搜索与分享信息
+打开 [本地首页](http://127.0.0.1:8000/)。项目弹窗通过 HTTP 读取详情页，使用 HTTP 地址验证。演示视频的定位播放可用支持 HTTP Range 的静态服务器验证。
 
-- `index.html` 已配置 `title`、`description`、`canonical`、Open Graph 和 Twitter 分享元信息。
-- `robots.txt` + `sitemap.xml` 指向 **https://domuna.github.io/**；如果以后更换为 `portfolio` 项目地址或自购域名，请让 Codex 把上述 URL **整体替换为正式网址**后再发布。
-- `social-cover.svg` 用于分享到部分平台的预览封面。
-- 上线后可以使用 Google Search Console 验证站点并提交 Sitemap，但**收录不保证成功，也不保证排名**。
+## 工程结构
 
-## 文件结构
+- `index.html`、`styles.css`、`script.js` 提供首页、响应式项目网格、分类筛选、项目预览、移动菜单和滚动反馈。
+- `projects/<slug>/index.html` 是可直接访问的独立案例。案例共用 `projects/case-study.css`，Recall Garden 的媒体和架构图使用自己的样式文件。
+- `assets/` 保存公开的实际截图和演示。Recall Garden 的 Windows 安装版与便携版由 [GitHub Release](https://github.com/Domuna/Recall-Garden/releases/tag/v1.0.0-rc.1) 分发。
+- `sitemap.xml`、`robots.txt` 和页面的 canonical、Open Graph 标签使用正式域名。`.nojekyll` 让 Pages 直接发布静态文件。
 
-- `index.html`：网站主体和 SEO 元信息
-- `styles.css`：视觉与全端响应式样式
-- `script.js`：项目筛选、弹窗、移动菜单与轻量动画
-- `favicon.svg`：站点图标
-- `social-cover.svg`：分享封面
-- `robots.txt` / `sitemap.xml`：搜索引擎基础文件
-- `.nojekyll`：提示 GitHub Pages 无需 Jekyll 处理
+## 更新项目
 
-## 以后如何通过 Codex 更新
+1. 在首页增加项目卡片，填写 `data-categories`，把卡片链接指向对应详情页。各筛选项的数量从卡片自动计算。
+2. 在详情页用 `data-case-preview` 标记预览摘要，并以属性值作为预览小标题。用 `data-case-gallery` 标记包含原图链接、图片和图注的 `figure` 或图库容器，用 `data-case-action` 标记应在弹窗展示的页面入口。首页预览直接复用这些内容。
+3. 添加实际媒体，核对项目的 canonical、分享图和站点地图。检查桌面、平板和移动端的筛选、弹窗、详情跳转及视频。
 
-让 Codex 修改仓库代码，运行本地验证，提交到 `main`。在已启用从 main 分支发布后，新提交会触发 GitHub Pages 的重新发布。无需重做网站。
+## GitHub Pages
+
+正式站点由 `Domuna/domuna.github.io` 的 `main` 分支根目录发布，Pages 来源为 **Deploy from a branch**。推送后在 **Actions** 查看 **pages build and deployment** 任务，确认部署成功后直接访问正式首页和更新过的案例页。

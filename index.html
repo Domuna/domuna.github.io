@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f7f2" />
-  <meta name="description" content="Domuna 的 AI 与数据作品集：AI 应用开发、数据分析和大模型评测实践。" />
+  <meta name="description" content="Domuna 的个人作品集，展示 Recall Garden Windows 桌面软件、AI Data Analysis Agent、电商用户行为分析和校园问答数据分析。" />
   <link rel="canonical" href="https://domuna.github.io/" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Domuna · Personal Portfolio" />
   <meta property="og:title" content="Domuna — AI & Data Portfolio" />
-  <meta property="og:description" content="南京邮电大学数据科学与大数据技术专业学生的个人作品集：AI 应用开发、数据分析与大模型评测实践。" />
+  <meta property="og:description" content="Domuna 的桌面软件、AI 应用与数据分析作品，附实际运行截图、演示和独立案例页。" />
   <meta property="og:url" content="https://domuna.github.io/" />
   <meta property="og:image" content="https://domuna.github.io/social-cover.svg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Domuna — AI & Data Portfolio" />
-  <meta name="twitter:description" content="AI 应用开发、数据分析与大模型评测项目作品集" />
+  <meta name="twitter:description" content="Domuna 的桌面软件、AI 应用与数据分析作品集" />
   <meta name="twitter:image" content="https://domuna.github.io/social-cover.svg" />
   <title>Domuna — AI & Data Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -73,45 +73,92 @@
     <section class="section work-section" id="work" aria-labelledby="workTitle">
       <div class="container">
         <div class="section-head reveal"><div><span class="section-number">01 / SELECTED WORK</span><h2 id="workTitle">Selected <em>projects.</em></h2><p>从实际问题出发，用项目记录学习、实践与探索的过程。</p></div><span class="section-aside">2025 — PRESENT<br/>CURATED SELECTION</span></div>
-        <div class="filters" role="group" aria-label="筛选项目">
-          <button class="filter active" data-filter="all" aria-pressed="true">All work <span>03</span></button>
-          <button class="filter" data-filter="ai" aria-pressed="false">AI Application</button>
-          <button class="filter" data-filter="data" aria-pressed="false">Data Analytics</button>
-          <button class="filter" data-filter="ml" aria-pressed="false">Machine Learning</button>
+        <div class="filters" role="group" aria-label="筛选项目" hidden>
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">All work</button>
+          <button type="button" class="filter" data-filter="desktop" aria-pressed="false">Desktop Application</button>
+          <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI Application</button>
+          <button type="button" class="filter" data-filter="data" aria-pressed="false">Data Analytics</button>
+          <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine Learning</button>
         </div>
         <div class="projects-grid" id="projectsGrid">
+          <article class="project-card project-featured reveal" data-categories="desktop">
+            <a class="project-open" href="./projects/recall-garden/" aria-labelledby="recallGardenTitle">
+              <div class="project-art real-screenshot-art recall-art">
+                <div class="real-screenshot-frame">
+                  <img src="./assets/recall-garden/Recall-Garden-Cover.png" width="1920" height="1080" alt="Recall Garden 正式封面，Windows 桌面上的日间像素小岛" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <span class="project-meta">AI 辅助软件产品开发 · Desktop Application</span>
+                  <h3 id="recallGardenTitle">Recall Garden</h3>
+                  <p><strong>让知识住进你的桌面。</strong><br>一款将稍后阅读、间隔复习与主动回忆融入像素微缩世界的 Windows 桌面软件。</p>
+                  <div class="tag-list"><span>Electron</span><span>React</span><span>TypeScript</span><span>SQLite</span></div>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+            <button type="button" class="project-preview" aria-haspopup="dialog" hidden>快速预览</button>
+          </article>
           <article class="project-card project-featured reveal" data-categories="ai data">
-            <button class="project-open" data-project="agent" aria-label="查看 AI Data Analysis Agent 项目详情">
-              <div class="project-art real-screenshot-art agent-art">
- <span class="art-corner-label">AI APPLICATION / REAL INTERFACE</span>
- <div class="real-screenshot-frame"><img src="./assets/agent-visualization.png" alt="AI Data Analysis Agent 真实运行截图：Streamlit 页面生成的 Plotly 图表" loading="lazy" decoding="async"></div>
- <span class="visual-disclaimer">ACTUAL PROJECT SCREENSHOT · 原始项目截图</span>
- </div>
- <div class="project-info"><div><span class="project-meta">01 / FEATURED PROJECT · AI & DATA</span><h3>AI Data Analysis Agent</h3><p>让数据探索、分析报告与自然语言可视化形成统一工作流。</p><div class="tag-list"><span>Python</span><span>Streamlit</span><span>DeepSeek API</span><span>Plotly</span></div></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-            </button>
-            <div class="featured-case-link"><a href="./projects/ai-data-analysis-agent/">查看完整项目案例 / Full case study <span aria-hidden="true">↗</span></a></div>
+            <a class="project-open" href="./projects/ai-data-analysis-agent/" aria-labelledby="agentTitle">
+              <div class="project-art real-screenshot-art">
+                <span class="art-corner-label">ACTUAL PROJECT SCREENSHOT</span>
+                <div class="real-screenshot-frame">
+                  <img src="./assets/agent-visualization.png" alt="AI Data Analysis Agent 在 Streamlit 生成的 Plotly 图表" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <span class="project-meta">AI Application · Data Analytics</span>
+                  <h3 id="agentTitle">AI Data Analysis Agent</h3>
+                  <p>让数据探索、分析报告与自然语言可视化形成统一工作流。</p>
+                  <div class="tag-list"><span>Python</span><span>Streamlit</span><span>DeepSeek API</span><span>Plotly</span></div>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+            <button type="button" class="project-preview" aria-haspopup="dialog" hidden>快速预览</button>
           </article>
           <article class="project-card reveal" data-categories="data">
-            <button class="project-open" data-project="ecommerce" aria-label="查看 E-commerce Behavior Analysis 项目详情">
-              <div class="project-art real-screenshot-art commerce-art">
- <span class="art-corner-label">BUSINESS INTELLIGENCE / ACTUAL DASHBOARD</span>
- <div class="real-screenshot-frame"><img src="https://domuna.github.io/assets/ecommerce-v2-traffic.jpg" alt="Power BI 流量与转化漏斗看板，使用人工合成数据" loading="lazy" decoding="async"></div>
- <span class="visual-disclaimer">ACTUAL PROJECT SCREENSHOT · 原始项目截图</span>
- </div>
- <div class="project-info"><div><span class="project-meta">02 / DATA ANALYTICS</span><h3>E-commerce Behavior Analysis</h3><p>电商用户行为、转化漏斗与价值分层分析。</p><div class="tag-list"><span>SQL</span><span>Power BI</span><span>Pandas</span></div></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-            </button>
-            <div class="featured-case-link"><a href="./projects/ecommerce-behavior-analysis/">查看完整项目案例 / Full case study <span aria-hidden="true">↗</span></a></div>
+            <a class="project-open" href="./projects/ecommerce-behavior-analysis/" aria-labelledby="ecommerceTitle">
+              <div class="project-art real-screenshot-art">
+                <span class="art-corner-label">POWER BI · SYNTHETIC DATA</span>
+                <div class="real-screenshot-frame">
+                  <img src="https://domuna.github.io/assets/ecommerce-v2-traffic.jpg" alt="Power BI 流量与转化漏斗看板，使用人工合成数据" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <span class="project-meta">Data Analytics · Business Intelligence</span>
+                  <h3 id="ecommerceTitle">E-commerce Behavior Analysis</h3>
+                  <p>用 Power BI 看板展示电商用户行为、转化漏斗与商品表现。</p>
+                  <div class="tag-list"><span>Python</span><span>MySQL</span><span>Power BI</span></div>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+            <button type="button" class="project-preview" aria-haspopup="dialog" hidden>快速预览</button>
           </article>
           <article class="project-card reveal" data-categories="data ml">
-            <button class="project-open" data-project="campus" aria-label="查看 Campus QA Data Analysis 项目详情">
-              <div class="project-art real-screenshot-art campus-art">
- <span class="art-corner-label">MACHINE LEARNING / ACTUAL RESULT</span>
- <div class="real-screenshot-frame"><img src="./assets/campus-categories.png" alt="校园问答文本数据挖掘项目实际生成的问题类型分布统计图" loading="lazy" decoding="async"></div>
- <span class="visual-disclaimer">ACTUAL PROJECT SCREENSHOT · 原始项目截图</span>
- </div>
- <div class="project-info"><div><span class="project-meta">03 / MACHINE LEARNING</span><h3>Campus QA Data Analysis</h3><p>基于校园问答文本的聚类、分类与数据挖掘。</p><div class="tag-list"><span>TF-IDF</span><span>KMeans</span><span>Python</span></div></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-            </button>
-            <div class="featured-case-link"><a href="./projects/campus-qa-data-analysis/">查看完整项目案例 / Full case study <span aria-hidden="true">↗</span></a></div>
+            <a class="project-open" href="./projects/campus-qa-data-analysis/" aria-labelledby="campusTitle">
+              <div class="project-art real-screenshot-art">
+                <span class="art-corner-label">ACTUAL ANALYSIS OUTPUT</span>
+                <div class="real-screenshot-frame">
+                  <img src="./assets/campus-categories.png" alt="校园问答数据分析生成的问题类别分布图" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <span class="project-meta">Machine Learning · Data Analytics</span>
+                  <h3 id="campusTitle">Campus QA Data Analysis</h3>
+                  <p>展示校园问答的类别与时间趋势，探索文本聚类和分类方法。</p>
+                  <div class="tag-list"><span>Python</span><span>TF-IDF</span><span>KMeans</span></div>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+            <button type="button" class="project-preview" aria-haspopup="dialog" hidden>快速预览</button>
           </article>
         </div>
         <div id="emptyResults" class="empty-results" hidden>这个分类暂时没有更多公开项目。</div>
@@ -131,7 +178,18 @@
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="footer-logo" href="#top">DOMUNA<span>.</span></a><p>Built with curiosity. Refined with intention.</p><div><span>© 2026 DOMUNA</span><a href="#top">BACK TO TOP ↑</a></div></div></footer>
 
-  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle"><div class="dialog-scroll"><div class="dialog-top"><span class="dialog-kicker">PROJECT CASE STUDY · PREVIEW</span><button type="button" class="dialog-close" id="closeDialog" aria-label="关闭项目详情">×</button></div><div id="dialogBody"></div></div></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-scroll">
+      <div class="dialog-top"><span class="dialog-kicker">PROJECT CASE STUDY · PREVIEW</span><button type="button" class="dialog-close" id="closeDialog" aria-label="关闭项目预览" autofocus>×</button></div>
+      <div class="dialog-body">
+        <h2 id="dialogTitle"></h2>
+        <p class="dialog-sub" id="dialogSummary"></p>
+        <div class="dialog-tags" id="dialogTags"></div>
+        <a class="dialog-case-link" id="dialogCaseLink">查看完整项目案例 ↗</a>
+        <div id="dialogDetails"></div>
+        <p id="dialogStatus" role="status"></p>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
