@@ -1,20 +1,53 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f7f2">
 <title>E-commerce Behavior Analysis 2.0 — Case Study | Domuna</title>
-<meta name="description" content="Domuna 的电商用户行为分析案例：Python 分块处理、MySQL 指标与 Power BI 看板。展示素材使用人工合成数据。">
+<meta name="description" content="Domuna 的电商用户行为分析案例：Python 流式处理亿级日志，结合 SQL 指标、Power BI 自动化构建和 AI 辅助运营分析。公开演示使用人工合成数据。">
 <link rel="canonical" href="https://domuna.github.io/projects/ecommerce-behavior-analysis/"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <meta property="og:type" content="article"><meta property="og:title" content="E-commerce Behavior Analysis 2.0 — Domuna"><meta property="og:description" content="用流量与转化、用户留存与 RF、商品与品类三页 Power BI 看板展示电商行为分析。公开素材使用人工合成数据。">
-<meta property="og:url" content="https://domuna.github.io/projects/ecommerce-behavior-analysis/"><meta property="og:image" content="https://domuna.github.io/assets/ecommerce-v2-traffic.jpg">
+<meta property="og:url" content="https://domuna.github.io/projects/ecommerce-behavior-analysis/"><meta property="og:image" content="https://domuna.github.io/assets/ecommerce-v2-cover.jpg">
 <meta property="og:site_name" content="Domuna · Personal Portfolio">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../case-study.css"></head><body class="analysis-case"><div class="case-wrap"><nav class="case-nav" aria-label="页面导航"><a class="case-brand" href="../../">D✳MUNA.</a><a class="case-back" href="../../#work">← 返回所有项目 / Back to projects</a></nav>
-<main><header class="case-hero"><div class="case-label">Data Analytics · Business Intelligence</div><h1>E-commerce<br>Behavior Analysis 2.0.</h1><p class="case-lead">用流量与转化、用户留存与 RF、商品与品类三页 Power BI 看板展示电商行为分析。公开素材使用人工合成数据。</p>
-<div class="case-tags"><span>Python</span><span>Pandas</span><span>MySQL</span><span>Power BI</span><span>RF</span></div><div class="case-links"><a href="#screenshots">查看合成数据看板 ↓</a></div></header>
-<figure class="case-cover"><img src="../../assets/ecommerce-v2-traffic.jpg" alt="Power BI 流量与转化漏斗仪表盘，使用人工合成数据"><figcaption class="case-caption">POWER BI / 实际报表截图，页面指标使用人工合成数据。</figcaption></figure>
+<link rel="stylesheet" href="../case-study.css">
+<style>
+  .ecommerce-demo-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #101d32; border-radius: 8px; }
+  .ecommerce-preview > img { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 8px; }
+</style></head><body class="analysis-case"><div class="case-wrap"><nav class="case-nav" aria-label="页面导航"><a class="case-brand" href="../../">D✳MUNA.</a><a class="case-back" href="../../#work">← 返回所有项目 / Back to projects</a></nav>
+<main><header class="case-hero"><div class="case-label">Data Analytics · Business Intelligence</div><h1>E-commerce<br>Behavior Analysis 2.0.</h1><p class="case-lead">从亿级历史行为日志构建可复现的运营分析流程。Python 流式处理日志，MySQL 统一业务口径，Power BI 展示三页交互结果。公开演示使用人工合成数据。</p>
+<div class="case-tags"><span>Python</span><span>PyArrow</span><span>Parquet</span><span>MySQL</span><span>Power BI</span><span>RF</span></div><div class="case-links"><a data-case-action href="https://github.com/Domuna/ecommerce-behavior-analysis-v2" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a data-case-action href="https://github.com/Domuna/ecommerce-behavior-analysis-v2/releases/download/v2.0.0/ecommerce_behavior_demo.pbix">下载 v2.0.0 合成 PBIX ↓</a><a href="#demo">观看 79 秒演示 ↓</a></div></header>
+<figure class="case-cover" id="demo">
+  <video class="ecommerce-demo-video" controls preload="metadata" playsinline poster="../../assets/ecommerce-v2-cover.jpg" aria-label="电商用户行为分析 2.0 项目演示">
+    <source src="../../assets/ecommerce-v2-demo.mp4" type="video/mp4">
+    <a href="../../assets/ecommerce-v2-demo.mp4">下载 79 秒演示视频</a>
+  </video>
+  <figcaption class="case-caption">79 秒无声演示，展示数据流程、Power BI 交互和 AI 运营分析。示例数字来自人工合成数据。</figcaption>
+</figure>
 <section class="case-section" id="problem"><div class="case-label">01 / The problem</div><div><h2>业务日志如何变成可读的决策线索？</h2><p>大型用户行为日志包含浏览、收藏、加购与购买等多种事件。只观察单条记录很难判断用户路径在哪个阶段流失，也不容易比较不同人群和商品的表现。</p><p>这个项目尝试将数据清洗、业务指标设计、用户分层和 Power BI 可视化连接起来，为进一步的运营分析提供依据。</p></div></section>
-<section class="case-section" id="solution"><div class="case-label">02 / The approach</div><div><h2>数据处理、业务分析与可视化</h2><p data-case-preview="数据与看板">项目基于阿里云天池淘宝用户行为数据。全量日志按块读取、校验和去重，并通过 SHA-256 稳定选取 5% 用户，用完整窗内行为序列开展样本分析。</p><div class="case-flow"><div><b>01 / SOURCE</b><strong>用户行为日志<br>CSV 数据集</strong></div><div><b>02 / CLEAN</b><strong>分块清洗与去重<br>5% 稳定用户抽样</strong></div><div><b>03 / ANALYZE</b><strong>漏斗与用户分层<br>指标设计</strong></div><div><b>04 / SHOW</b><strong>Power BI<br>业务看板</strong></div></div><p>MySQL 使用统一指标口径。Power BI 区分每日趋势与固定整窗指标，运营分析示例将已验证事实与待验证假设分开展示。</p></div></section>
-<section class="case-section" id="screenshots"><div class="case-label">03 / Synthetic data demo</div><div><h2>人工合成数据看板</h2><p>三张图均截自实际运行的 Power BI 合成演示报表，可点击查看大图。</p><div class="case-gallery" data-case-gallery data-case-gallery-title="人工合成数据看板"><figure class="wide"><a href="../../assets/ecommerce-v2-traffic.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看合成数据看板：01 / 流量大盘与转化"><img src="../../assets/ecommerce-v2-traffic.jpg" loading="lazy" alt="01 / 流量大盘与转化"></a><figcaption>01 / 流量大盘与转化 · 人工合成数据</figcaption></figure>
+<section class="case-section" id="solution">
+  <div class="case-label">02 / The approach</div>
+  <div>
+    <h2>从亿级日志到可核对的指标</h2>
+    <p data-case-preview="数据处理与抽样">Python 将亿级 ZIP 日志分块读取，在磁盘分区上进行五字段全局精确去重。全量保留基础汇总，以 SHA-256 稳定抽取 5% 的用户，并保留入样用户的窗内完整行为。</p>
+    <div class="case-flow">
+      <div><b>01 / PROCESS</b><strong>全量质量检查<br>稳定抽样与 Parquet</strong></div>
+      <div><b>02 / MEASURE</b><strong>MySQL 指标体系<br>事件、用户与有序路径</strong></div>
+      <div><b>03 / BUILD</b><strong>自动化构建 Power BI<br>Power Query 与 DAX 对账</strong></div>
+      <div><b>04 / VERIFY</b><strong>AI 辅助运营分析<br>事实校验与离线 Mock</strong></div>
+    </div>
+    <p>SQL 分别计算事件比率、浏览与购买用户交集及同商品严格 24 小时漏斗。D1/D3 留存保留不可观测日期的空值，复购区分购买事件和购买日，RF 使用可观测的最近购买时间和事件频次。</p>
+    <p data-case-preview="报表与运营分析">三页 Power BI 报表由代码构建，按日趋势与固定整窗指标各有口径。品类分析根据曝光和活跃支持度筛选候选。AI 模块读取 SQL 聚合证据并校验 JSON，区分已验证事实、待验证假设和运营建议。</p>
+  </div>
+</section>
+<section class="case-section" id="screenshots"><div class="case-label">03 / Synthetic data demo</div><div><h2>人工合成数据看板</h2><p>三页分别展示流量与转化、留存与 RF 分层、商品与品类运营。图中数字用于演示交互，不用于解释真实历史业务表现。</p><details class="ecommerce-preview"><summary>查看 8 秒筛选交互预览</summary><img src="../../assets/ecommerce-v2-preview.gif" alt="合成 Power BI 看板日期和品类筛选的交互预览" loading="lazy"></details><div class="case-gallery" data-case-gallery data-case-gallery-title="人工合成数据看板"><figure class="wide"><a href="../../assets/ecommerce-v2-traffic.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看合成数据看板：01 / 流量大盘与转化"><img src="../../assets/ecommerce-v2-traffic.jpg" loading="lazy" alt="01 / 流量大盘与转化"></a><figcaption>01 / 流量大盘与转化 · 人工合成数据</figcaption></figure>
 <figure class=""><a href="../../assets/ecommerce-v2-users.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看合成数据看板：02 / 用户留存与 RF 分层"><img src="../../assets/ecommerce-v2-users.jpg" loading="lazy" alt="02 / 用户留存与 RF 分层"></a><figcaption>02 / 用户留存与 RF 分层 · 人工合成数据</figcaption></figure>
 <figure class=""><a href="../../assets/ecommerce-v2-catalog.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看合成数据看板：03 / 商品与品类运营"><img src="../../assets/ecommerce-v2-catalog.jpg" loading="lazy" alt="03 / 商品与品类运营"></a><figcaption>03 / 商品与品类运营 · 人工合成数据</figcaption></figure></div></div></section>
-<section class="case-section" id="reflection"><div class="case-label">04 / Boundaries & next steps</div><div><h2>让结果更可复现</h2><p data-case-preview="统计口径">全量基础统计与用户样本分析使用不同口径。留存窗口不足时保留空值，购买事件用于行为分析。</p><p>候选品类用于排序核查优先级。价格、库存、物流等解释需要额外证据验证。</p><div class="case-callout">当前公开三张人工合成数据看板。源码和报表下载入口暂时关闭。</div></div></section>
+<section class="case-section" id="reflection">
+  <div class="case-label">04 / Scope &amp; reproduction</div>
+  <div>
+    <h2>数据范围、复现与项目职责</h2>
+    <p data-case-preview="数据和展示范围">历史工程在本地使用阿里云天池淘宝用户行为数据。完整的真实分析、原始资料和真实报表留在本地。公开 PBIX、视频、截图和运营样例均使用人工合成数据。</p>
+    <p>合成 PBIX 可在 Power BI Desktop 中直接刷新。仓库包含 SQL、报表构建代码和可离线运行的 AI 运营 Mock。品类异常规则用于确定核查优先级，候选原因需要用新数据及可比实验验证。</p>
+    <p>我完成了原始 Python、MySQL、Power BI 和 API 演示项目。升级期间，我负责数据范围、指标和安全要求、方案决策及分阶段验收。Codex 协助实现 2.0 工程、自动化测试、报表构建及演示制作。</p>
+    <p><a href="https://github.com/Domuna/ecommerce-behavior-analysis-v2/releases/tag/v2.0.0">v2.0.0 发布及校验文件 ↗</a> · <a href="https://tianchi.aliyun.com/dataset/649">历史数据来源 ↗</a></p>
+  </div>
+</section>
 </main><footer class="case-footer"><span>Domuna © 2026 · Build with AI & Data</span><a href="../../#work">返回项目列表 ↑</a></footer></div></body></html>
