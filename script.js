@@ -95,7 +95,10 @@ function renderCasePreview(page, caseUrl) {
     item.append(link, textElement('figcaption', caption.textContent.trim()));
     gallery.append(item);
   }
-  if (gallery.childElementCount) content.append(textElement('h3', '真实运行截图'), gallery);
+  if (gallery.childElementCount) {
+    const galleryTitle = page.querySelector('[data-case-gallery-title]')?.dataset.caseGalleryTitle || '真实运行截图';
+    content.append(textElement('h3', galleryTitle), gallery);
+  }
 
   const actions = document.createElement('div');
   actions.className = 'dialog-actions';
