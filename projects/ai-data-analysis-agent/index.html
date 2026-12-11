@@ -10,11 +10,10 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI Data Analysis Agent — Domuna">
-<meta property="og:description" content="真实项目截图、数据分析工作流与 AI 应用开发案例。">
+<meta property="og:description" content="数据分析工作流与 AI 应用开发案例。">
 <meta property="og:url" content="https://domuna.github.io/projects/ai-data-analysis-agent/">
-<meta property="og:image" content="https://domuna.github.io/assets/agent-visualization.png">
 <meta property="og:site_name" content="Domuna · Personal Portfolio">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../case-study.css">
 </head>
 <body class="analysis-case">
@@ -26,17 +25,12 @@
 <h1>AI Data<br>Analysis Agent.</h1>
 <p class="case-lead">把数据探索、AI 分析报告与自然语言图表生成连接起来，让 CSV 数据分析变成更加直观的交互流程。</p>
 <div class="case-tags"><span>Python</span><span>Streamlit</span><span>Pandas</span><span>DeepSeek API</span><span>Plotly</span></div>
-<div class="case-links"><a data-case-action href="https://github.com/Domuna/AI-Data-Analysis-Agent" target="_blank" rel="noopener noreferrer">GitHub 源代码 ↗</a><a href="#screenshots">查看真实截图 ↓</a></div>
+<div class="case-links"><a href="#solution">查看项目流程 ↓</a></div>
 </header>
-<figure class="case-cover"><img src="../../assets/agent-visualization.png" alt="AI Data Analysis Agent 实际运行界面：基于用户自然语言指令生成的 Plotly 图表"><figcaption class="case-caption">ACTUAL OUTPUT / 来自公开项目仓库的原始运行截图。不是设计概念图。</figcaption></figure>
+<p class="case-callout" data-case-preview="运行截图">旧版运行截图暂缓展示。下方保留项目流程与实现说明。</p>
 <section class="case-section" id="problem"><div class="case-label">01 / The problem</div><div><h2>为什么做这个项目？</h2><p>日常数据探索通常涉及读取文件、查看字段、生成描述统计，再将发现转化为图表。对于不熟悉数据分析工具的使用者，这套流程有一定的操作门槛。</p><p>这个项目尝试用自然语言交互串联常见数据分析环节，让使用者能够更快速地了解数据特征，并提出后续分析问题。</p></div></section>
 <section class="case-section" id="solution"><div class="case-label">02 / How it works</div><div><h2>从原始 CSV 到分析结果</h2><p data-case-preview="应用流程">应用使用 Streamlit 构建交互界面，Pandas 负责读取 CSV 与统计摘要，再调用 DeepSeek API 生成分析文本和绘图代码，最后由 Plotly 在界面中呈现交互式可视化结果。</p><div class="case-flow"><div><b>01 / INPUT</b><strong>CSV 上传<br>数据预览</strong></div><div><b>02 / EXPLORE</b><strong>字段识别<br>统计摘要</strong></div><div><b>03 / REASON</b><strong>AI 分析<br>自然语言追问</strong></div><div><b>04 / OUTPUT</b><strong>Plotly 图表<br>分析展示</strong></div></div><p>项目对较大数据集采用采样绘图策略，以控制图表渲染数据量；统计摘要与可视化样本应当区分理解。</p></div></section>
-<section class="case-section" id="screenshots"><div class="case-label">03 / Actual screenshots</div><div><h2>真实运行结果</h2><p>以下截图直接来自项目的公开 GitHub 仓库。保留了原始程序界面、图表颜色和结果布局，以便更直观地判断它实际上做了什么。</p><div class="case-gallery" data-case-gallery>
-<figure class="wide"><a href="../../assets/agent-visualization.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/agent-visualization.png" loading="lazy" alt="对话式生成可视化图表的真实界面"></a><figcaption>01 / 用户通过自然语言请求生成图表，应用呈现 Plotly 可视化结果</figcaption></figure>
-<figure><a href="../../assets/agent-data-preview.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/agent-data-preview.png" loading="lazy" alt="上传 CSV 后的源数据探查真实截图"></a><figcaption>02 / CSV 上传与源数据探查</figcaption></figure>
-<figure><a href="../../assets/agent-report.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/agent-report.png" loading="lazy" alt="大模型生成数据分析报告的真实截图"></a><figcaption>03 / 基于统计摘要生成的 AI 数据分析报告</figcaption></figure>
-</div></div></section>
-<section class="case-section" id="reflection"><div class="case-label">04 / Boundaries & next steps</div><div><h2>当前边界与后续迭代</h2><p data-case-preview="当前验证范围">这是已经公开源码的原型项目，不是面向不受信任用户开放的生产级在线服务。当前版本的模型生成分析及绘图结果仍需人工核查。</p><p>后续重点会放在代码执行隔离、会话状态管理、输入数据验证及结果可复现测试上。完成这些安全与质量工作后，再考虑开放在线 Demo。</p><div class="case-callout">目前提供真实运行截图和公开 GitHub 源码，暂不提供在线上传数据和执行 AI 生成代码的体验入口。</div></div></section>
+<section class="case-section" id="reflection"><div class="case-label">04 / Boundaries & next steps</div><div><h2>当前边界与后续迭代</h2><p data-case-preview="当前验证范围">这是一个本地运行的原型项目。当前版本的模型生成分析及绘图结果仍需人工核查。</p><p>后续重点会放在代码执行隔离、会话状态管理、输入数据验证及结果可复现测试上。完成这些安全与质量工作后，再考虑开放在线 Demo。</p><div class="case-callout">本页面保留项目流程与实现说明。旧版运行素材正在核对来源与公开范围。</div></div></section>
 </main>
 <footer class="case-footer"><span>Domuna © 2026 · Build with AI & Data</span><a href="../../#work">返回项目列表 ↑</a></footer>
 </div>
